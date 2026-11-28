@@ -1,0 +1,30 @@
+from heapq import heapify, heappop
+from functools import cache
+
+class Solution:
+    def maximumSaleItems(self, items: List[List[int]], budget: int) -> int:
+        n = len(items)
+        factors, prices = zip(*items)
+
+        have = [0] * (n + 1)
+
+        for f in factors:
+            have[f] += 1
+
+        @cache
+        def deals(f):
+            return sum(have[f::f]) - 1
+
+        cheapest = min(prices)
+        heap = [(p, f) for f, p in items if p < 2 * cheapest]
+        heapify(heap)
+
+        ans = 0
+
+        while heap and heap[0][0] <= budget:
+            price, factor = heappop(heap)
+            pairs = min(deals(factor), budget // price)
+            ans += 2 * pairs
+            budget -= pairs * price
+
+        return ans + budget // cheapest
