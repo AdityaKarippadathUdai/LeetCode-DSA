@@ -1,0 +1,11 @@
+class Solution:
+    def findWords(self, words: list[str]) -> list[str]:
+        rows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
+        res = []
+
+        for word in words:
+            w = word.lower()
+            if any(all(c in row for c in w) for row in rows):
+                res.append(word)
+
+        return res
