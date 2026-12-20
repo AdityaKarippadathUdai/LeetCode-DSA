@@ -1,0 +1,39 @@
+class Solution:
+    def subArrayRanges(self, nums: List[int]) -> int:
+        n=len(nums)
+        sm1=[0]*n
+        sm2=[0]*n
+        st1=[]
+        for i in range(n):
+            while st1 and nums[st1[-1]]>nums[i]:
+                st1.pop()
+            sm1[i]= i+1 if not st1 else i-st1[-1]
+            st1.append(i)
+        st1.clear()
+        for i in range(n-1,-1,-1):
+            while st1 and nums[st1[-1]]>=nums[i]:
+                st1.pop()
+            sm2[i]=n-i if not st1 else st1[-1]-i
+            st1.append(i)
+        st1.clear()
+        l1=[0]*n
+        l2=[0]*n
+        for i in range(n):
+            while st1 and nums[st1[-1]]<nums[i]:
+                st1.pop()
+            l1[i]=i+1 if not st1 else i-st1[-1]
+            st1.append(i)
+        st1.clear()
+        for i in range(n-1,-1,-1):
+            while st1 and nums[st1[-1]]<=nums[i]:
+                st1.pop()
+            l2[i]=n-i if not st1 else st1[-1]-i
+            st1.append(i)
+        st1.clear()
+        res=0
+        for i in range(n):
+            smaller=nums[i]*sm1[i]*sm2[i]
+            larger=nums[i]*l1[i]*l2[i]
+            res+=larger-smaller
+
+        return res
